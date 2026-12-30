@@ -4,7 +4,21 @@ internal class Program
 {
     static void Main(string[] args)
     {
-        var persons = GetPersons();
+        List<Person> persons = GetPersons();
+
+        persons.ForEach(p => Console.WriteLine(p));
+        persons.ForEach(Console.WriteLine);
+        persons.ForEach((p) => Print(p));
+        persons.ForEach(Print);
+
+
+
+
+
+
+        
+
+
 
 
     }
