@@ -8,6 +8,10 @@ internal static class LINQDemoExtensions
 {
     public static IEnumerable<T> CustomWhere<T>(this IEnumerable<T> source, Func<T, bool> predicate)
     {
-        return null;
+        foreach (T item in source)
+        {
+            if(predicate(item))
+                yield return item;
+        }
     }
 }

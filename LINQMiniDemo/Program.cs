@@ -6,17 +6,47 @@ internal class Program
     {
         List<Person> persons = GetPersons();
 
+        //Delegates and Lambda
         persons.ForEach(p => Console.WriteLine(p));
         persons.ForEach(Console.WriteLine);
         persons.ForEach((p) => Print(p));
         persons.ForEach(Print);
 
+        //Linq
+        var personsOver30 = persons.CustomWhere(p => p.Age > 30 && p.Name.Length > 10);
+
+        var personsOver302 = persons.Where(p => p.Age > 30);
+
+        persons.Where(p => p.Age > 30).ToList().ForEach(Console.WriteLine);
+
+        IEnumerable<int> ages = persons.Where(Over30)
+                          .Select(p => p.Age);
+
+
+        var selecteds = persons.Where(Over30)
+                          .Select(p => new
+                          {
+                              Name = p.Name,
+                              NamesLength = p.Name.Length
+                          });
+
+        var selecteds2 = persons.Where(Over30)
+                          .Select(p => new PersonDto
+                          {
+                              Name = p.Name,
+                              NamesLength = p.Name.Length
+                          });
+
+
+        Person? firstNisse = persons.FirstOrDefault(p => p.Name == "Nisse");
 
 
 
 
 
-        
+
+
+
 
 
 
